@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1456d8"><title>Aqlli Ustoz</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#f2f6ff;color:#17233c}.top{background:linear-gradient(135deg,#1456d8,#643de0);color:white;padding:28px 20px 34px;border-radius:0 0 26px 26px}.top h1{margin:0;font-size:27px}.top p{margin:8px 0 0;opacity:.9}.wrap{padding:18px;max-width:680px;margin:auto}.card{background:white;border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 5px 20px #193d7510}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.subject{border:0;border-radius:14px;padding:16px 8px;background:#edf3ff;color:#173b7b;font-weight:650;font-size:15px}.subject:active{background:#d9e6ff}textarea,input{width:100%;border:1px solid #d7e0f0;border-radius:12px;padding:13px;font:inherit}textarea{min-height:90px;resize:vertical}button.primary{border:0;background:#1859d8;color:white;border-radius:12px;padding:13px 18px;font-weight:700;width:100%;margin-top:10px}#answer{white-space:pre-wrap;line-height:1.5}.muted{color:#65738c;font-size:13px}
+</style></head><body>
+<header class="top"><h1>🎓 Aqlli Ustoz</h1><p>Bilim olish yo‘lingizdagi yordamchi</p></header>
+<main class="wrap">
+<section class="card"><h3>📚 Fanlar</h3><div class="grid">
+<button class="subject" onclick="choose('Matematika')">➗ Matematika</button><button class="subject" onclick="choose('Tarix')">🏛️ Tarix</button><button class="subject" onclick="choose('Biologiya')">🌿 Biologiya</button><button class="subject" onclick="choose('Ingliz tili')">🔤 Ingliz tili</button>
+</div></section>
+<section class="card"><h3>🤖 Ustozdan so‘rang</h3><p class="muted">Savolingizni yozing. Hozircha ilova namunaviy, oflayn o‘quv yordamchisi sifatida ishlaydi.</p>
+<textarea id="question" placeholder="Masalan: Kasrlar qanday qo‘shiladi?"></textarea><button class="primary" onclick="ask()">Javob olish</button>
+<div id="answer" aria-live="polite" style="margin-top:15px"></div></section>
+<section class="card"><h3>📝 Mini test</h3><p id="quiz">5 × 6 nechaga teng?</p><div class="grid"><button class="subject" onclick="check(25)">25</button><button class="subject" onclick="check(30)">30</button><button class="subject" onclick="check(35)">35</button><button class="subject" onclick="check(40)">40</button></div><p id="result"></p></section>
+<p class="muted" style="text-align:center">Aqlli Ustoz • 1.0 • O‘rganish — kelajak kaliti</p>
+</main>
+<script>
+function choose(s){document.getElementById('question').value=s+' fanidan tushuntirib bering.';document.getElementById('question').focus()}
+function ask(){let q=document.getElementById('question').value.trim(),a=document.getElementById('answer');if(!q){a.textContent='Iltimos, avval savolingizni yozing.';return}a.textContent='Savolingiz: '+q+'\n\nAqlli Ustoz: Bu dastur hozircha boshlang‘ich oflayn versiya. Savolingizga aniq AI javob olish uchun keyingi bosqichda xavfsiz sun’iy intellekt API xizmatini ulaymiz. Hozircha fan bo‘yicha mavzu va savollarni kiriting.'}
+function check(n){document.getElementById('result').textContent=n===30?'✅ To‘g‘ri! Barakalla!':'❌ Qayta urinib ko‘ring.'}
+</script></body></html>
